@@ -1,0 +1,6 @@
+.terraform/
+directorios-vm/
+istio-1.28.3/
+terraform.tfstate
+terraform.tfstate.backup
+.terraform.lock.hcl

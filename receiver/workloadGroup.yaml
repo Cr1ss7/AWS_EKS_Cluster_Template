@@ -1,0 +1,12 @@
+#WorkLoad group to connect internal aplications with the mesh using istio
+apiVersion: networking.istio.io/v1
+kind: WorkloadGroup
+metadata:
+  name: sender-vm          
+  namespace: default
+spec:
+  metadata:
+    labels:
+      app: sender-vm       
+  template:
+    serviceAccount: default

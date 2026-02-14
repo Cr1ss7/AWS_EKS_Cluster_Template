@@ -1,0 +1,18 @@
+apiVersion: security.istio.io/v1
+kind: AuthorizationPolicy
+metadata:
+  name: receiver-ingress-only
+  namespace: default
+spec:
+  selector:
+    matchLabels:
+      app: receiver
+  action: ALLOW
+  rules:
+  - from:
+    #Ingress Access
+    - source:
+        principals: ["cluster.local/ns/istio-system/sa/istio-ingressgateway-service-account"]
+    #Work group access
+    - source:
+        principals: ["cluster.local/ns/default/sa/default"]

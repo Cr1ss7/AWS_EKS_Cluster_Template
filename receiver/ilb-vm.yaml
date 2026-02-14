@@ -1,0 +1,24 @@
+#Internal Load Balancer for internal aplications
+apiVersion: v1
+kind: Service
+metadata:
+  name: istiod-ilb
+  namespace: istio-system
+  annotations:
+    service.beta.kubernetes.io/aws-load-balancer-type: "nlb"
+    service.beta.kubernetes.io/aws-load-balancer-internal: "true"
+    service.beta.kubernetes.io/aws-load-balancer-nlb-target-type: "instance"
+spec:
+  ports:
+  - name: tcp-dns
+    port: 15012
+    targetPort: 15012
+    protocol: TCP
+  - name: tcp-webhook
+    port: 15017
+    targetPort: 15017
+    protocol: TCP
+  selector:
+    app: istiod
+    istio: pilot
+  type: LoadBalancer
